@@ -24,7 +24,7 @@
  *         "name": "my-llm",                       // provider id (used in /model)
  *         "displayName": "My LLM",                // optional friendly name
  *         "baseUrl": "https://api.example.com/v1",
- *         "apiKey": "$MY_LLM_KEY",                // literal or $ENV_VAR; omit for keyless local servers
+ *         "apiKey": "$MY_LLM_KEY",                // literal, $ENV_VAR or "!cat ~/path/to/key"; omit for keyless servers
  *         "api": "openai-completions",            // openai-completions | anthropic-messages |
  *                                                 // openai-responses | google-generative-ai
  *         "contextWindow": 128000,                // optional defaults for fetched models
@@ -35,7 +35,7 @@
  *   }
  *
  * This setup snapshots the file in the repository and links it into the agent
- * dir. Use `$ENV_VAR` references instead of literal keys; never commit literal
+ * dir. Use `$ENV_VAR` or `!command` references instead of literal keys; never commit literal
  * credentials. The save path preserves that repository symlink when present.
  *
  * Install: place this file in ~/.pi/agent/extensions/ (or .pi/extensions/)
@@ -50,6 +50,7 @@ import type {
 	ProviderModelConfig,
 } from "@earendil-works/pi-coding-agent";
 import type { AutocompleteItem } from "@earendil-works/pi-tui";
+import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { mkdir, readFile, realpath, rename, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -65,7 +66,7 @@ interface StoredProvider {
 	displayName?: string;
 	/** API endpoint URL, e.g. https://api.example.com/v1 */
 	baseUrl: string;
-	/** API key literal, `$ENV_VAR`, or `${ENV_VAR}`. Omit for keyless servers. */
+	/** API key literal, `$ENV_VAR`, `${ENV_VAR}`, or `!command`. Omit for keyless servers. */
 	apiKey?: string;
 	/** Streaming API implementation. Defaults to "openai-completions". */
 	api?: string;
@@ -147,9 +148,24 @@ export function slugify(name: string): string {
 		.replace(/^-+|-+$/g, "");
 }
 
-/** Resolve a literal or `$ENV_VAR` / `${ENV_VAR}` apiKey value. */
+const commandKeys = new Map<string, string>();
+
+/** Resolve a literal, `$ENV_VAR` / `${ENV_VAR}`, or `!command` apiKey value. A command's output (trimmed) is the
+ * key, as in pi's own models.json; it runs once per process. */
 export function resolveKey(value: string | undefined): string {
 	if (!value) return "";
+	if (value.startsWith("!")) {
+		const cached = commandKeys.get(value);
+		if (cached !== undefined) return cached;
+		let key = "";
+		try {
+			key = execSync(value.slice(1), { encoding: "utf8", timeout: 10_000, stdio: ["ignore", "pipe", "ignore"] }).trim();
+		} catch {
+			key = "";
+		}
+		commandKeys.set(value, key);
+		return key;
+	}
 	let v = value.replace(/\$\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (_m, name: string) => process.env[name] ?? "");
 	v = v.replace(/\$([A-Za-z_][A-Za-z0-9_]*)/g, (_m, name: string) => process.env[name] ?? "");
 	return v;
@@ -269,7 +285,7 @@ export function buildProviderConfig(sp: StoredProvider, models: ProviderModelCon
 
 function maskKey(key: string | undefined): string {
 	if (!key) return "(none)";
-	if (key.startsWith("$")) return key; // env var reference
+	if (key.startsWith("$") || key.startsWith("!")) return key; // env var / command reference
 	if (key.length <= 12) return "••••";
 	return `${key.slice(0, 4)}••••${key.slice(-4)}`;
 }
