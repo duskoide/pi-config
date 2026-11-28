@@ -10,7 +10,7 @@
     {
       "name": "polystrata",
       "baseUrl": "http://100.127.123.124:8080/v1",
-      "apiKey": "!cat /mnt/storage/.polystrata-api-key",
+      "apiKey": "!cat ~/.config/pi-keys/polystrata.key",
       "api": "openai-completions"
     }
   ]
