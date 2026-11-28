@@ -15,13 +15,13 @@
     "{{AGENT_DIR}}/npm/node_modules/pi-undo-redo",
     "{{AGENT_DIR}}/npm/node_modules/@pi-archimedes/image-paste",
     "{{AGENT_DIR}}/npm/node_modules/pi-powerline-footer",
-    "{{AGENT_DIR}}/npm/node_modules/@juicesharp/rpiv-btw",
-    "{{AGENT_DIR}}/npm/node_modules/pi-herdr-sudo-task"
+    "{{AGENT_DIR}}/npm/node_modules/@juicesharp/rpiv-btw"
   ],
   "extensions": [
     "-builtin:mcp",
     "{{REPO_DIR}}/extensions/double-escape-abort.ts",
-    "{{REPO_DIR}}/.pi/profiles/inkling/advisor-guidance.ts"
+    "{{REPO_DIR}}/.pi/profiles/inkling/advisor-guidance.ts",
+    "{{REPO_DIR}}/extensions/sudo-prompt.ts"
   ],
   "undoRedo": {
     "gitTimeoutMs": 5000
