@@ -1,0 +1,16 @@
+{
+  "defaultProvider": "strata-local",
+  "defaultModel": "inkling-2-mini-fast-iq4nl",
+  "defaultThinkingLevel": "low",
+  "enabledModels": ["strata-local/inkling-2-mini-fast-iq4nl", "claude-code/claude-opus-5-5"],
+  "packages": [
+    "/home/pn/.pi/agent/npm/node_modules/pi-web-access",
+    "/home/pn/.pi/agent/npm/node_modules/pi-advisor-flow",
+    "/home/pn/.pi/agent/git/github.com/earendil-works/pi-claude-code"
+  ],
+  "extensions": ["-builtin:mcp"],
+  "theme": "noctalia",
+  "quietStartup": true,
+  "defaultProjectTrust": "always",
+  "httpIdleTimeoutMs": 0
+}

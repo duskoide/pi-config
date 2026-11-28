@@ -1,0 +1,5 @@
+#!/bin/sh
+# pi with the lean Inkling profile (~/.pi/profiles/inkling): Inkling on PolyStrata,
+# web search, the Opus advisor, auto-check after edits, short working rules.
+# Sessions are kept separately from the main pi setup.
+PI_CODING_AGENT_DIR="$HOME/.pi/profiles/inkling" exec pi "$@"
