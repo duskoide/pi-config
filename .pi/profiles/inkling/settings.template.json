@@ -15,7 +15,8 @@
     "{{AGENT_DIR}}/npm/node_modules/pi-undo-redo",
     "{{AGENT_DIR}}/npm/node_modules/@pi-archimedes/image-paste",
     "{{AGENT_DIR}}/npm/node_modules/pi-powerline-footer",
-    "{{AGENT_DIR}}/npm/node_modules/@juicesharp/rpiv-btw"
+    "{{AGENT_DIR}}/npm/node_modules/@juicesharp/rpiv-btw",
+    "{{AGENT_DIR}}/npm/node_modules/pi-herdr-sudo-task"
   ],
   "extensions": [
     "-builtin:mcp",
