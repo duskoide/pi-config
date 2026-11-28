@@ -3,7 +3,7 @@
 #
 # Tracked here: settings.json, APPEND_SYSTEM.md, extensions/auto-check.ts, pi-inkling.
 # Machine-local (created, never committed): links to the main setup's auth.json,
-# models.json, advisor.json and ~/.pi/web-search.json; a private ruff in tools/venv;
+# models.json, advisor.json and ~/.pi/web-search.json; a private ruff in ruff-venv;
 # the pi-inkling launcher in ~/.local/bin.
 set -euo pipefail
 
@@ -42,10 +42,10 @@ done
 [[ -e "${HOME}/.pi/web-search.json" ]] && link "${HOME}/.pi/web-search.json" "$DEST/web-search.json"
 
 # Private ruff for auto-check (Python checks are skipped without it, unless ruff is on PATH).
-if [[ ! -x "$DEST/tools/venv/bin/ruff" ]]; then
-  python3 -m venv "$DEST/tools/venv"
-  "$DEST/tools/venv/bin/pip" install -q ruff
-  log "installed $("$DEST/tools/venv/bin/ruff" --version)"
+if [[ ! -x "$DEST/ruff-venv/bin/ruff" ]]; then
+  python3 -m venv "$DEST/ruff-venv"
+  "$DEST/ruff-venv/bin/pip" install -q ruff
+  log "installed $("$DEST/ruff-venv/bin/ruff" --version)"
 fi
 
 log "done: start it with pi-inkling"

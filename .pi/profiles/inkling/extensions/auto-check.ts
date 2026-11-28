@@ -14,7 +14,7 @@ import { extname, isAbsolute, join, relative, resolve } from "node:path";
 
 const MAX_CHARS = 1500;
 const TIMEOUT_MS = 15000;
-const PRIVATE_RUFF = resolve(homedir(), ".pi/profiles/inkling/tools/venv/bin/ruff");
+const PRIVATE_RUFF = resolve(homedir(), ".pi/profiles/inkling/ruff-venv/bin/ruff");
 
 type Run = { code: number; out: string };
 
