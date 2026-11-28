@@ -1,0 +1,37 @@
+{
+  "defaultProvider": "strata-local",
+  "defaultModel": "inkling-2-mini-fast-iq4nl",
+  "defaultThinkingLevel": "low",
+  "enabledModels": [
+    "strata-local/inkling-2-mini-fast-iq4nl",
+    "claude-code/claude-opus-5-5"
+  ],
+  "packages": [
+    "{{AGENT_DIR}}/npm/node_modules/pi-web-access",
+    "{{AGENT_DIR}}/npm/node_modules/pi-advisor-flow",
+    "{{AGENT_DIR}}/git/github.com/earendil-works/pi-claude-code",
+    "{{AGENT_DIR}}/npm/node_modules/@monotykamary/pi-vcc",
+    "{{AGENT_DIR}}/npm/node_modules/pi-cache-optimizer",
+    "{{AGENT_DIR}}/npm/node_modules/pi-undo-redo",
+    "{{AGENT_DIR}}/npm/node_modules/@pi-archimedes/image-paste",
+    "{{AGENT_DIR}}/npm/node_modules/pi-powerline-footer",
+    "{{AGENT_DIR}}/npm/node_modules/@juicesharp/rpiv-btw"
+  ],
+  "extensions": [
+    "-builtin:mcp",
+    "{{REPO_DIR}}/extensions/double-escape-abort.ts",
+    "{{REPO_DIR}}/.pi/profiles/inkling/advisor-guidance.ts"
+  ],
+  "undoRedo": {
+    "gitTimeoutMs": 5000
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true
+  },
+  "theme": "noctalia",
+  "quietStartup": true,
+  "defaultProjectTrust": "always",
+  "httpIdleTimeoutMs": 0
+}

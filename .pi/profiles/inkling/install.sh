@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Set up the lean Inkling pi profile in ~/.pi/profiles/inkling from this folder.
 #
-# Tracked here: settings.json, APPEND_SYSTEM.md, extensions/auto-check.ts, pi-inkling.
+# Tracked here: settings.template.json (written out as settings.json with this machine's paths),
+# APPEND_SYSTEM.md, extensions/auto-check.ts, pi-inkling.
 # Machine-local (created, never committed): links to the main setup's auth.json,
 # models.json, advisor.json, pi-vcc-config.json and ~/.pi/web-search.json; a private ruff in ruff-venv;
 # the pi-inkling launcher in ~/.local/bin.
@@ -33,8 +34,29 @@ link() {  # link SOURCE DEST, moving a different existing file aside
   log "linked ${destination}"
 }
 
+REPO="$(cd -- "$SRC/../../.." && pwd -P)"     # pi-config's root
+
+# settings.json is generated from the template with this machine's paths. It is a real file, not a link, so pi's
+# own writes (changelog versions, settings changed from inside pi-inkling) stay here; on a rerun the template's keys
+# are written again and every other key is kept.
+mkdir -p "$DEST"
+if [[ -L "$DEST/settings.json" ]]; then          # an earlier install linked it to the repo: keep its content
+  cp --remove-destination -- "$(readlink -f -- "$DEST/settings.json")" "$DEST/settings.json"
+fi
+AGENT_DIR="$MAIN" REPO_DIR="$REPO" node - "$SRC/settings.template.json" "$DEST/settings.json" <<'NODE'
+const fs = require("node:fs");
+const [template, out] = process.argv.slice(2);
+const text = fs.readFileSync(template, "utf8")
+  .replaceAll("{{AGENT_DIR}}", process.env.AGENT_DIR)
+  .replaceAll("{{REPO_DIR}}", process.env.REPO_DIR);
+const wanted = JSON.parse(text);
+let existing = {};
+try { existing = JSON.parse(fs.readFileSync(out, "utf8")); } catch {}
+fs.writeFileSync(out, JSON.stringify({ ...existing, ...wanted }, null, 2) + "\n");
+NODE
+log "wrote ${DEST}/settings.json"
+
 # Tracked files.
-link "$SRC/settings.json" "$DEST/settings.json"
 link "$SRC/APPEND_SYSTEM.md" "$DEST/APPEND_SYSTEM.md"
 link "$SRC/extensions/auto-check.ts" "$DEST/extensions/auto-check.ts"
 chmod +x "$SRC/pi-inkling"
