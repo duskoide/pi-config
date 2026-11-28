@@ -176,6 +176,12 @@ NODE
   fi
 fi
 
+# --- Inkling profile -------------------------------------------------------
+
+# A separate, lean agent dir for the local Inkling model (pi-inkling). It reuses
+# packages installed above, so it comes after them.
+"$REPO_DIR/.pi/profiles/inkling/install.sh"
+
 log "checking Pi configuration"
 node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")); JSON.parse(require("fs").readFileSync(process.argv[2], "utf8"));' \
   "$PI_DIR/settings.json" "$REPO_DIR/package.json"

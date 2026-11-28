@@ -9,8 +9,13 @@ set -euo pipefail
 
 SRC="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 DEST="${HOME}/.pi/profiles/inkling"
-MAIN="${HOME}/.pi/agent"
+# The main agent dir: pi-config's install.sh exports it. Run from inside pi-inkling, PI_CODING_AGENT_DIR is this
+# profile itself, so fall back to the default instead of linking the profile to itself.
+MAIN="${PI_CODING_AGENT_DIR:-${HOME}/.pi/agent}"
+[[ "$(readlink -f -- "$MAIN" 2>/dev/null || echo "$MAIN")" == "$(readlink -f -- "$DEST" 2>/dev/null || echo "$DEST")" ]] && MAIN="${HOME}/.pi/agent"
+PI_HOME="${PI_HOME_DIR:-${HOME}/.pi}"
 BIN="${HOME}/.local/bin"
+SKIP_EXTERNAL="${PI_CONFIG_SKIP_EXTERNAL_INSTALLS:-0}"
 
 log() { printf 'inkling-profile: %s\n' "$*"; }
 
@@ -37,12 +42,16 @@ link "$SRC/pi-inkling" "$BIN/pi-inkling"
 
 # Shared with the main pi setup.
 for f in auth.json models.json advisor.json pi-vcc-config.json; do
-  [[ -e "$MAIN/$f" ]] && link "$MAIN/$f" "$DEST/$f"
+  if [[ -e "$MAIN/$f" ]]; then link "$MAIN/$f" "$DEST/$f"; fi
 done
-[[ -e "${HOME}/.pi/web-search.json" ]] && link "${HOME}/.pi/web-search.json" "$DEST/web-search.json"
+if [[ -e "$PI_HOME/web-search.json" ]]; then link "$PI_HOME/web-search.json" "$DEST/web-search.json"; fi
 
 # Private ruff for auto-check (Python checks are skipped without it, unless ruff is on PATH).
-if [[ ! -x "$DEST/ruff-venv/bin/ruff" ]]; then
+if [[ "$SKIP_EXTERNAL" == "1" ]]; then
+  log "skipping the ruff install (test mode)"
+elif ! command -v python3 >/dev/null 2>&1; then
+  log "warning: python3 not found, so no private ruff; auto-check skips Python files unless ruff is on PATH"
+elif [[ ! -x "$DEST/ruff-venv/bin/ruff" ]]; then
   python3 -m venv "$DEST/ruff-venv"
   "$DEST/ruff-venv/bin/pip" install -q ruff
   log "installed $("$DEST/ruff-venv/bin/ruff" --version)"
