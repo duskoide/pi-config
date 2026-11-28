@@ -2,15 +2,41 @@
   "defaultProvider": "strata-local",
   "defaultModel": "inkling-2-mini-fast-iq4nl",
   "defaultThinkingLevel": "low",
-  "enabledModels": ["strata-local/inkling-2-mini-fast-iq4nl", "claude-code/claude-opus-5-5"],
+  "enabledModels": [
+    "strata-local/inkling-2-mini-fast-iq4nl",
+    "claude-code/claude-opus-5-5"
+  ],
   "packages": [
     "/home/pn/.pi/agent/npm/node_modules/pi-web-access",
     "/home/pn/.pi/agent/npm/node_modules/pi-advisor-flow",
-    "/home/pn/.pi/agent/git/github.com/earendil-works/pi-claude-code"
+    "/home/pn/.pi/agent/git/github.com/earendil-works/pi-claude-code",
+    "/home/pn/.pi/agent/npm/node_modules/@monotykamary/pi-vcc",
+    "/home/pn/.pi/agent/npm/node_modules/pi-cache-optimizer",
+    "/home/pn/.pi/agent/npm/node_modules/pi-undo-redo",
+    "/home/pn/.pi/agent/npm/node_modules/@pi-archimedes/image-paste",
+    "/home/pn/.pi/agent/npm/node_modules/pi-powerline-footer",
+    "/home/pn/.pi/agent/npm/node_modules/@juicesharp/rpiv-btw"
   ],
-  "extensions": ["-builtin:mcp"],
+  "extensions": [
+    "-builtin:mcp",
+    "/home/pn/pi-config/extensions/double-escape-abort.ts",
+    "/home/pn/pi-config/.pi/profiles/inkling/advisor-guidance.ts"
+  ],
+  "undoRedo": {
+    "gitTimeoutMs": 5000
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true
+  },
   "theme": "noctalia",
   "quietStartup": true,
   "defaultProjectTrust": "always",
-  "httpIdleTimeoutMs": 0
+  "httpIdleTimeoutMs": 0,
+  "lastChangelogVersion": "1.7.0",
+  "extensionChangelogVersions": {
+    "{\"source\":\"/home/pn/.pi/agent/npm/node_modules/pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"/home/pn/.pi/agent/npm/node_modules/pi-advisor-flow\",\"scope\":\"user\"}": "0.18.0"
+  }
 }

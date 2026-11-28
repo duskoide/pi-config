@@ -3,7 +3,7 @@
 #
 # Tracked here: settings.json, APPEND_SYSTEM.md, extensions/auto-check.ts, pi-inkling.
 # Machine-local (created, never committed): links to the main setup's auth.json,
-# models.json, advisor.json and ~/.pi/web-search.json; a private ruff in ruff-venv;
+# models.json, advisor.json, pi-vcc-config.json and ~/.pi/web-search.json; a private ruff in ruff-venv;
 # the pi-inkling launcher in ~/.local/bin.
 set -euo pipefail
 
@@ -36,7 +36,7 @@ chmod +x "$SRC/pi-inkling"
 link "$SRC/pi-inkling" "$BIN/pi-inkling"
 
 # Shared with the main pi setup.
-for f in auth.json models.json advisor.json; do
+for f in auth.json models.json advisor.json pi-vcc-config.json; do
   [[ -e "$MAIN/$f" ]] && link "$MAIN/$f" "$DEST/$f"
 done
 [[ -e "${HOME}/.pi/web-search.json" ]] && link "${HOME}/.pi/web-search.json" "$DEST/web-search.json"
